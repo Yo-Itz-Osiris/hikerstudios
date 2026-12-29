@@ -160,3 +160,36 @@ strong,h2,#featured strong{font-size:26px}
 
 
 @media(max-width:680px){header{background:linear-gradient(#080808 0%,#080808a3 70%,transparent)}#news{background-size:100% min(86vw,510px),auto min(86vw,510px)}}
+
+#akron-test:after{background:url(assets/au-street.webp) 20% center/cover}
+#akron{background:linear-gradient(90deg,#030404d9,#03040499 45%,transparent 80%),linear-gradient(transparent 60%,#0d0d0d),url(assets/au-hero.webp) center/cover;min-height:46vw}
+#akron small{display:block;margin-bottom:1em}
+#akron h1{font-size:5.2vw}
+#scenes{grid-template-columns:repeat(5,1fr)}
+#scenes .copy{padding:.9em}
+#scenes .cover{height:11vw}
+.features{text-align:left}
+.features h3{font-size:clamp(20px,1.6vw,32px);margin-bottom:.5em}
+.features>div{border-top:1px solid var(--line);padding-top:1.3em}
+.features p,.steps p{margin-bottom:0}
+#join{background:#131211 url(assets/grain.svg);border-block:1px solid #584933;padding-block:3.5vw}
+#join>p{max-width:62ch;margin-inline:auto}
+.steps{list-style:none;counter-reset:step;padding:0;margin:2vw 0;text-align:left}
+.steps li{counter-increment:step;border:1px solid var(--line);background:#08080888;padding:1.4em}
+.steps li:before{content:counter(step);display:block;font:400 clamp(30px,2.6vw,52px)/1 Anton,sans-serif;color:var(--gold);margin-bottom:.4em}
+.steps h3{font-size:clamp(20px,1.7vw,34px);margin-bottom:.5em}
+.steps .cta{margin-top:1.2em}
+#join p a:not(.cta),.steps p a,.fine a{text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:.9em;color:#b0a38d}
+[hidden]{display:none!important}
+.details .cta{margin-top:.4em}
+@media(max-width:680px){
+#akron{background:linear-gradient(transparent 45%,#090908 97%) top/100% min(86vw,510px) no-repeat,url(assets/au-hero.webp) 96% top/auto min(86vw,510px) no-repeat,#090908}
+#akron h1{font-size:9.4vw}
+#scenes{grid-template-columns:1fr 1fr}
+#scenes button:first-child{grid-column:1/-1}
+#scenes .cover{height:28vw}
+#scenes button:first-child .cover{height:48vw}
+.steps{margin:22px 0}
+#join{padding-block:32px}
+}

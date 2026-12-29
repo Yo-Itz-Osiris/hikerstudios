@@ -1,3 +1,6 @@
+// Akron Underground's test. Once the Google Group exists and Google has approved the closed test,
+// put the group's join page in `group` and the sign-up steps on akron-underground.html switch over.
+const akronTest = {group:'',play:'https://play.google.com/apps/testing/com.akronunderground.app'}
 const games = [
   {
     title:'The Haunting of Hollowcrest', genre:'Mystery · Windows', status:'In development', art:'castle',
@@ -7,11 +10,11 @@ const games = [
     shots:[['castle','Title art'],['house','The house · Development build'],['fountain','The front courtyard · Development build'],['entrance','The Entrance Hall · Development build'],['laboratory','Iris in the Laboratory · Development build'],['casebook','The crew’s casebook · Development build']]
   },
   {
-    title:'Akron Underground', genre:'Crime RPG · Android', status:'Closed testing', art:'montage',
+    title:'Akron Underground', genre:'Crime RPG · Android', status:'Testing on Android', art:'au-street', page:'akron-underground.html', cta:'Join the test',
     icon:'<path d="M2 22V9h5v13zm6 0V2h7v20zm8 0V6h6v16z"/>',
     tagline:'Work your way up in Akron. Run jobs, join a crew, take territory, and watch your heat.',
-    detail:'An online RPG played on a map of Akron. You run jobs, trade with other players, and fight for districts with your crew. Shady work brings heat, and heat brings the police. A small group is testing it on Android now. It isn’t on Google Play yet.',
-    shots:[['hiker','Hiker'],['osiris','Osiris']]
+    detail:'An online RPG played on a map of Akron. You run jobs, trade with other players, and fight for districts with your crew. Shady work brings heat, and heat brings the police. A small group is testing it on Android now. It’s for adults, and there’s no public release yet.',
+    shots:[['au-street','The boulevard · Game art'],['au-corner','Kenmore · Game art'],['au-downtown','Downtown · Game art'],['au-hill','North Hill · Game art'],['au-crew','A crew’s planning table · Game art'],['au-dog','One of the strays · Game art'],['hiker','Hiker'],['osiris','Osiris']]
   },
   {
     title:'Nexus Elementalis', genre:'16-bit action adventure · Windows, Linux, Android', status:'Preparing for beta', art:'moth',
@@ -48,6 +51,14 @@ function openProject(game){
   project=game
   $('#project').textContent=game.title
   $('#description').textContent=game.detail
+  $('.details .cta')?.remove()
+  if(game.page&&!akronPage){
+    const link=document.createElement('a')
+    link.className='cta'
+    link.href=game.page
+    link.textContent=game.cta
+    $('.details').append(link)
+  }
   slide(0)
   dialog.showModal()
   dialog.scrollTop=0
@@ -61,11 +72,12 @@ dialog.onclick=e=>{
 
 
 const news=!!$('#news')
-const home=news?'index.html':''
+const akronPage=!!$('#akron')
+const home=news||akronPage?'index.html':''
 const logo='<a class="logo" href="index.html" aria-label="Hiker Studios LLC home"></a>'
 const links=`<a href="${home}#home">Home</a><a href="${home}#games">Games</a><a href="${home}#about">About</a><a href="${home}#studio">Studio</a><a href="news.html">News</a><a href="#press">Press</a>`
 $('header').innerHTML=logo+'<nav id="nav">'+links+'</nav><a class="cta" href="'+(news?'#featured':'news.html')+'">Latest news</a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>'
-all('nav a')[news?4:0].setAttribute('aria-current','page')
+all('nav a')[news?4:akronPage?1:0].setAttribute('aria-current','page')
 $('footer').innerHTML=`<div id="press"><div><h2>Press kit &amp; media</h2><p>A short text file about the studio and each game, plus art and screenshots.</p></div><a class="cta" href="Hiker-Media.zip" download>Download press kit</a></div>
 <div class="bottom">${logo}<div>${links}</div><button id="sound" aria-pressed="false">♫ <span id="state">Sound off</span></button></div><audio loop preload="none" src="assets/title.ogg"></audio><small>© 2026 Hiker Studios LLC. All rights reserved.</small>`
 // Newest first. The home page shows the first three.
@@ -90,6 +102,15 @@ function story(target,[game,date,title,lead,image,detail]){
 if(news){
  story('#featured',posts[0])
  posts.slice(1).forEach(p=>story('#stories',p))
+}else if(akronPage){
+ akron.shots.slice(1,6).forEach(([name,label])=>card('#scenes',akron,`<span class="cover">${img(name)}</span><span class="copy"><small>${label.split(' · ')[0]}</small></span>`))
+ all('#scenes button').forEach((b,i)=>b.onclick=()=>{openProject(akron);slide(i+1)})
+ if(akronTest.group){
+  $('#group').href=akronTest.group
+  $('#play').href=akronTest.play
+  $('#by-mail').hidden=true
+  $('#by-self').hidden=false
+ }
 }else{
  games.forEach(game=>card('#cards',game,`<span class="cover">${art(game.art)}</span><span class="badge"><svg viewBox="0 0 24 24">${game.icon}</svg></span><span class="copy"><strong>${game.title}</strong><small>${game.genre}<br>${game.status}</small><span>${game.tagline}</span><b>Pictures and details</b></span>`))
  $('#concepts').onclick=()=>openProject(engine)
