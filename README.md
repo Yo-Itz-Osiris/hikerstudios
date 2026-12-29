@@ -3,7 +3,7 @@
 The Hiker Studios website. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages.
 
 - Games and news posts are at the top and middle of `site.js`. Posts are newest first, and the home page shows the first three.
-- `akron-underground.html` is the game's page. Sign-ups go by email until the Google Group's join page is put in `akronTest.group` at the top of `site.js`. Then the page shows the steps for joining without us.
+- `akron-underground.html` is the game's page. People join the tester Google Group there. When Google approves the closed test, set `akronTest.open` to `true` at the top of `site.js` and the Google Play button appears.
 - `CNAME` holds the site's address. Leave it in place.
 - To try it on your own computer, run `python -m http.server` in this folder and open http://localhost:8000.
 

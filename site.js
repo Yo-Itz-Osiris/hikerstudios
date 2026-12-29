@@ -1,6 +1,6 @@
-// Akron Underground's test. Once the Google Group exists and Google has approved the closed test,
-// put the group's join page in `group` and the sign-up steps on akron-underground.html switch over.
-const akronTest = {group:'',play:'https://play.google.com/apps/testing/com.akronunderground.app'}
+// Akron Underground's test. People join the Google Group first. Set `open` to true once Google has
+// approved the closed test with this group on its tester list, and the Google Play button appears.
+const akronTest = {group:'https://groups.google.com/g/akron-underground-test',play:'https://play.google.com/apps/testing/com.akronunderground.app',open:false}
 const games = [
   {
     title:'The Haunting of Hollowcrest', genre:'Mystery · Windows', status:'In development', art:'castle',
@@ -105,12 +105,10 @@ if(news){
 }else if(akronPage){
  akron.shots.slice(1,6).forEach(([name,label])=>card('#scenes',akron,`<span class="cover">${img(name)}</span><span class="copy"><small>${label.split(' · ')[0]}</small></span>`))
  all('#scenes button').forEach((b,i)=>b.onclick=()=>{openProject(akron);slide(i+1)})
- if(akronTest.group){
-  $('#group').href=akronTest.group
-  $('#play').href=akronTest.play
-  $('#by-mail').hidden=true
-  $('#by-self').hidden=false
- }
+ $('#group').href=akronTest.group
+ $('#play').href=akronTest.play
+ $('#soon').hidden=akronTest.open
+ $('#open').hidden=!akronTest.open
 }else{
  games.forEach(game=>card('#cards',game,`<span class="cover">${art(game.art)}</span><span class="badge"><svg viewBox="0 0 24 24">${game.icon}</svg></span><span class="copy"><strong>${game.title}</strong><small>${game.genre}<br>${game.status}</small><span>${game.tagline}</span><b>Pictures and details</b></span>`))
  $('#concepts').onclick=()=>openProject(engine)
