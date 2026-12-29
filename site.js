@@ -7,14 +7,14 @@ const games = [
     icon:'<path d="M3 21V8h4V4h3v5h4V4h3v4h4v13h-7v-6h-4v6Z"/>',
     tagline:'Five friends and a nervous basset hound are stuck at a mansion that rebuilds itself every night.',
     detail:'You start as Biscuit, the basset hound, and the only one of the crew who didn’t get lost inside. Pick which room comes next at each door, follow your friends’ scents, and write down what you learn. At dawn the house resets. Your clues and the friends you’ve found don’t. When you think you know who’s behind the ghost, you make an accusation.',
-    shots:[['castle','Title art'],['house','The house · Development build'],['fountain','The front courtyard · Development build'],['entrance','The Entrance Hall · Development build'],['laboratory','Iris in the Laboratory · Development build'],['casebook','The crew’s casebook · Development build']]
+    shots:[['hollowcrest-trailer','Trailer','video'],['castle','Title art'],['house','The house · Development build'],['fountain','The front courtyard · Development build'],['entrance','The Entrance Hall · Development build'],['laboratory','Iris in the Laboratory · Development build'],['casebook','The crew’s casebook · Development build']]
   },
   {
     title:'Akron Underground', genre:'Crime RPG · Android', status:'Testing on Android', art:'au-street', page:'akron-underground.html', cta:'Join the test',
     icon:'<path d="M2 22V9h5v13zm6 0V2h7v20zm8 0V6h6v16z"/>',
     tagline:'Work your way up in Akron. Run jobs, join a crew, take territory, and watch your heat.',
     detail:'An online RPG played on a map of Akron. You run jobs, trade with other players, and fight for districts with your crew. Shady work brings heat, and heat brings the police. A small group is testing it on Android now. It’s for adults, and there’s no public release yet.',
-    shots:[['au-street','The boulevard · Game art'],['au-corner','Kenmore · Game art'],['au-downtown','Downtown · Game art'],['au-hill','North Hill · Game art'],['au-crew','A crew’s planning table · Game art'],['au-dog','One of the strays · Game art'],['hiker','Hiker'],['osiris','Osiris']]
+    shots:[['au-trailer','Trailer','video'],['au-street','The boulevard · Game art'],['au-corner','Kenmore · Game art'],['au-downtown','Downtown · Game art'],['au-hill','North Hill · Game art'],['au-crew','A crew’s planning table · Game art'],['au-dog','One of the strays · Game art'],['hiker','Hiker'],['osiris','Osiris']]
   },
   {
     title:'Nexus Elementalis', genre:'16-bit action adventure · Windows, Linux, Android', status:'Preparing for beta', art:'moth',
@@ -40,11 +40,26 @@ const art = name=>name==='montage'?'<div class="art montage">'+['hiker','osiris'
 
 let project,shot
 const dialog=document.querySelector("dialog")
+const film=document.createElement('video')
+film.controls=film.playsInline=true
+film.preload='none'
+film.hidden=true
+$('#frame').after(film)
+dialog.addEventListener('close',()=>film.pause())
 function slide(index){
   shot=(index+project.shots.length)%project.shots.length
-  const [name,label]=project.shots[shot]
-  $('#frame').src='assets/'+name+'.webp'
-  $('#frame').alt=label
+  const [name,label,video]=project.shots[shot]
+  film.pause()
+  film.hidden=!video
+  $('#frame').hidden=!!video
+  if(video){
+    film.poster='assets/'+name+'.webp'
+    film.src='assets/'+name+'.mp4'
+    film.setAttribute('aria-label',project.title+' trailer')
+  }else{
+    $('#frame').src='assets/'+name+'.webp'
+    $('#frame').alt=label
+  }
   $('#caption').textContent=(shot+1)+' of '+project.shots.length+': '+label
 }
 function openProject(game){
@@ -103,8 +118,8 @@ if(news){
  story('#featured',posts[0])
  posts.slice(1).forEach(p=>story('#stories',p))
 }else if(akronPage){
- akron.shots.slice(1,6).forEach(([name,label])=>card('#scenes',akron,`<span class="cover">${img(name)}</span><span class="copy"><small>${label.split(' · ')[0]}</small></span>`))
- all('#scenes button').forEach((b,i)=>b.onclick=()=>{openProject(akron);slide(i+1)})
+ akron.shots.slice(2,7).forEach(([name,label])=>card('#scenes',akron,`<span class="cover">${img(name)}</span><span class="copy"><small>${label.split(' · ')[0]}</small></span>`))
+ all('#scenes button').forEach((b,i)=>b.onclick=()=>{openProject(akron);slide(i+2)})
  $('#group').href=akronTest.group
  $('#play').href=akronTest.play
  $('#soon').hidden=akronTest.open
@@ -121,6 +136,7 @@ all('.prev,.next').forEach(b=>b.onclick=()=>move(b.matches('.next')?1:-1))
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false)
   if(!dialog.open)return
+  if(e.target===film)return
   if(e.key==='ArrowLeft')move(-1)
   if(e.key==='ArrowRight')move(1)
 })
@@ -153,3 +169,9 @@ $('#sound').onclick=async()=>{
     $('#state').textContent='Audio unavailable'
   }
 }
+audio.onpause=()=>{
+  $('#sound').setAttribute('aria-pressed',false)
+  $('#state').textContent='Sound off'
+}
+// One thing plays at a time.
+all('video,audio').forEach(v=>v.addEventListener('play',()=>all('video,audio').forEach(o=>o===v||o.pause())))
